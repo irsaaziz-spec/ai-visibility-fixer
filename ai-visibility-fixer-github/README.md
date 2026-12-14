@@ -171,8 +171,7 @@ Change the **Brand Settings** node (brand name, city, real facts) and the list i
 
 I build AI automations that help businesses get found, respond faster and spend less time on admin.
 
-- Email: YOUR-EMAIL
-- LinkedIn: YOUR-LINKEDIN-URL
-- Fiverr / Upwork: YOUR-PROFILE-URL
+- Email: irsaaz2016@gmail.comm
+- LinkedIn: (https://www.linkedin.com/in/irsa-aziz-266923249/)
 
 *AI answers change from week to week and between engines. This tool measures how often a brand is recommended across a fixed set of questions. It does not guarantee placement in any AI product.*
