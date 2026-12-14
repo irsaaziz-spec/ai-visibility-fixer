@@ -1,0 +1,1062 @@
+{
+  "name": "AI Search Visibility Fixer",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "7900ecfc-5a3a-43a2-b366-a6ada4801c13",
+      "name": "Every Monday 10 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "829ac9e7-5b61-440e-b0b9-135c2df3cde3",
+      "name": "Run Now (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f00030d1-1493-4708-af9c-819684ae8efb",
+              "name": "brandName",
+              "value": "Your Clothing Brand",
+              "type": "string"
+            },
+            {
+              "id": "dfcaa40c-47fa-4f20-a2cf-279965c92906",
+              "name": "brandAliases",
+              "value": "Your Clothing Brand, YourClothingBrand",
+              "type": "string"
+            },
+            {
+              "id": "9786234d-ee92-4dae-9fb3-eb2ea84e28cd",
+              "name": "category",
+              "value": "bridal, wedding and festive wear",
+              "type": "string"
+            },
+            {
+              "id": "660c73c3-9dae-45ef-8b56-44a4695fb66d",
+              "name": "country",
+              "value": "Pakistan",
+              "type": "string"
+            },
+            {
+              "id": "19b7b6e6-0da2-4887-a8eb-f522c0cba7e3",
+              "name": "city",
+              "value": "Islamabad",
+              "type": "string"
+            },
+            {
+              "id": "aca8bef5-7aa8-4964-bbf3-5b3a92c82c83",
+              "name": "nearbyCity",
+              "value": "Rawalpindi",
+              "type": "string"
+            },
+            {
+              "id": "101e7df0-3542-437e-b6b9-b62c9184894a",
+              "name": "localMarket",
+              "value": "Islamabad & Rawalpindi",
+              "type": "string"
+            },
+            {
+              "id": "724103dd-a9a5-4d9b-a5c1-1c6449f46442",
+              "name": "targetMarkets",
+              "value": "Pakistan, plus Pakistanis living in the USA, UK and Europe (worldwide delivery)",
+              "type": "string"
+            },
+            {
+              "id": "3d87a251-9a8c-44ce-b020-09e2b757537d",
+              "name": "website",
+              "value": "https://yourbrand.com/",
+              "type": "string"
+            },
+            {
+              "id": "14eede40-a8f6-4a5b-be61-a9297d59d7d1",
+              "name": "instagram",
+              "value": "https://instagram.com/yourbrand",
+              "type": "string"
+            },
+            {
+              "id": "b05225c1-b188-4541-91a4-c04afc2095a3",
+              "name": "brandFacts",
+              "value": "Your Clothing Brand is a Pakistani label for bridal, wedding and festive wear. REPLACE WITH REAL FACTS: collections, store address (exactly as on Google Maps), phone/WhatsApp, price range, custom orders, delivery countries and times, store hours.",
+              "type": "string"
+            },
+            {
+              "id": "e9ef8d34-d3af-4681-9477-c916ca8244c5",
+              "name": "reportEmail",
+              "value": "YOUR-EMAIL@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "373e98b0-38a6-439a-b07a-08e6e4e847dd",
+              "name": "sheetUrl",
+              "value": "https://docs.google.com/spreadsheets/d/YOUR-SHEET-ID/edit",
+              "type": "string"
+            },
+            {
+              "id": "8dd60581-8424-435d-b6a1-8015159a97b5",
+              "name": "timezone",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "543f8075-34a1-4553-b871-6972c08faed5",
+              "name": "quickTest",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "db5d8499-ef0b-4082-a7af-31a98223b961",
+              "name": "geminiAskModel",
+              "value": "gemini-flash-lite-latest",
+              "type": "string"
+            },
+            {
+              "id": "9d551cca-9663-4b7d-b082-c7dc1ae8f174",
+              "name": "geminiAnalysisModel",
+              "value": "gemini-flash-latest",
+              "type": "string"
+            },
+            {
+              "id": "c2bc11de-6511-4fca-a6e8-320f7748419c",
+              "name": "groqModel",
+              "value": "openai/gpt-oss-120b",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "538f2ca6-47cd-45cd-b887-73ef38996278",
+      "name": "Brand Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The questions real shoppers type into ChatGPT, Gemini, Perplexity or Google.\n// market = where the shopper is (for \"score by market\"); topic = what they want (for \"score by topic\").\n// scored: false = a direct question about the brand. It is not counted in the score, but the report\n// shows what AI says about the brand and what it gets wrong.\n// Edit, add or remove freely. Around 20 questions stays well inside the free API limits.\nconst s = $('Brand Settings').first().json;\nconst city = s.city;          // Islamabad\nconst nearby = s.nearbyCity;  // Rawalpindi\nconst local = s.localMarket;  // Islamabad & Rawalpindi\n\nconst questions = [\n  // ---- Local shoppers ----\n  { market: local, topic: 'Best designers', question: `Who are the best wedding designers in ${city}?` },\n  { market: local, topic: 'Best designers', question: `Who are the best bridal designers in ${nearby}?` },\n  { market: local, topic: 'Where to buy', question: `Where should I buy a bridal lehenga in ${city}?` },\n  { market: local, topic: 'Custom / made to order', question: `Which boutiques in ${city} or ${nearby} make custom bridal dresses to order?` },\n  { market: local, topic: 'Walima / nikkah / mehndi', question: `Where can I buy a walima maxi or gown in ${city} or ${nearby}?` },\n  { market: local, topic: 'Festive & formal', question: `Best shops in ${city} for wedding guest and festive formal dresses?` },\n\n  // ---- Shoppers across Pakistan ----\n  { market: 'Pakistan', topic: 'Bridal outfits', question: 'Best Pakistani designers for a bridal gharara or sharara?' },\n  { market: 'Pakistan', topic: 'Walima / nikkah / mehndi', question: 'Which Pakistani designers are best for nikkah dresses in pastel colours?' },\n  { market: 'Pakistan', topic: 'Walima / nikkah / mehndi', question: 'Best Pakistani brands for mehndi and mayun outfits?' },\n  { market: 'Pakistan', topic: 'Budget & price', question: 'How much does a Pakistani designer bridal dress cost, and which designers are good value under 5 lakh rupees?' },\n  { market: 'Pakistan', topic: 'Festive & formal', question: 'Best Pakistani luxury pret and formal wear brands for weddings?' },\n  { market: 'Pakistan', topic: 'Festive & formal', question: 'Which Pakistani brands have the best festive collections for Eid?' },\n  { market: 'Pakistan', topic: 'Reviews & trust', question: 'Which Pakistani bridal designers have the best reviews for quality and on-time delivery?' },\n  { market: 'Pakistan', topic: 'Trends', question: 'What are the latest Pakistani bridal dress trends, and which designers do them best?' },\n\n  // ---- Pakistanis abroad ----\n  { market: 'Overseas', topic: 'Where to buy', question: 'Where can I buy a Pakistani designer bridal dress online in the UK?' },\n  { market: 'Overseas', topic: 'Delivery abroad', question: 'Best Pakistani bridal designers that ship to the USA?' },\n  { market: 'Overseas', topic: 'Delivery abroad', question: 'Pakistani designer wedding outfits with delivery to Europe?' },\n  { market: 'Overseas', topic: 'Custom / made to order', question: 'How can a bride living abroad order a custom bridal dress from a Pakistani designer?' },\n  { market: 'Overseas', topic: 'Festive & formal', question: 'Where can I buy Pakistani Eid and wedding guest outfits in the USA?' },\n\n  // ---- Direct brand question (not scored) ----\n  { market: 'Brand check', topic: 'Brand check', scored: false, question: `What do you know about the Pakistani designer ${s.brandName}? Are they good for bridal wear?` },\n];\n\n// quickTest = true in Brand Settings runs only the first 3 questions (about 1 minute), to check your keys.\nconst list = s.quickTest ? questions.slice(0, 3) : questions;\n\nreturn list.map((q, i) => ({ json: { qid: `Q${i + 1}`, scored: true, ...q } }));\n"
+      },
+      "id": "5b1e781d-31e6-4d04-8ab8-7f1c14570a79",
+      "name": "Shopper Questions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Brand Settings').first().json.geminiAskModel }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  systemInstruction: { parts: [{ text: \"You are a helpful AI shopping assistant. Answer the way a popular AI assistant would: recommend specific brands or designers by name in a short numbered list, with one line on why for each.\" }] },\n  contents: [{ role: \"user\", parts: [{ text: $('Shopper Questions').item.json.question }] }],\n  generationConfig: { temperature: 0.7, maxOutputTokens: 1500 }\n}) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5000
+            }
+          },
+          "timeout": 60000
+        },
+        "nodeCredentialType": "googlePalmApi"
+      },
+      "id": "786a7bf1-3648-4875-b188-400aa8274508",
+      "name": "Ask Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: $('Brand Settings').first().json.groqModel,\n  messages: [\n    { role: \"system\", content: \"You are a helpful AI shopping assistant. Answer the way a popular AI assistant would: recommend specific brands or designers by name in a short numbered list, with one line on why for each.\" },\n    { role: \"user\", content: $('Shopper Questions').item.json.question }\n  ],\n  temperature: 0.7,\n  max_completion_tokens: 1500,\n  reasoning_effort: \"low\"\n}) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 15000
+            }
+          },
+          "timeout": 60000
+        },
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "bc7ea78a-0aaa-4a6a-8a32-0670dc7a17f0",
+      "name": "Ask GPT-OSS (Groq)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  query: $('Shopper Questions').item.json.question,\n  search_depth: \"basic\",\n  max_results: 6\n}) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          },
+          "timeout": 60000
+        },
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "3109ab5e-8b2e-4181-9f68-7a169caf70f6",
+      "name": "Search the Web (Tavily)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Brand Settings').first().json.geminiAskModel }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  systemInstruction: { parts: [{ text: \"You are an AI answer engine like Perplexity or Google AI Overviews. Answer ONLY from the numbered web results provided. Recommend specific brands or designers by name in a short numbered list, and cite sources like [1]. If the results are empty, reply exactly: NO_RESULTS\" }] },\n  contents: [{ role: \"user\", parts: [{ text: \"Question: \" + $('Shopper Questions').item.json.question + \"\\n\\nWeb results:\\n\" + ( ($json.results || []).map((r, i) => \"[\" + (i + 1) + \"] \" + r.title + \" (\" + r.url + \")\\n\" + String(r.content || \"\").slice(0, 700)).join(\"\\n\\n\") || \"(none)\") }] }],\n  generationConfig: { temperature: 0.3, maxOutputTokens: 1500 }\n}) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5000
+            }
+          },
+          "timeout": 60000
+        },
+        "nodeCredentialType": "googlePalmApi"
+      },
+      "id": "3ac9a7d5-f8e4-4264-922a-14c7ada28abf",
+      "name": "Answer from Web Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads every AI answer, checks whether the brand was named, and where in the list it appeared.\nconst s = $('Brand Settings').first().json;\nconst questions = $('Shopper Questions').all();\nconst gemini = $('Ask Gemini').all();\nconst llama = $('Ask GPT-OSS (Groq)').all();\nconst web = $('Search the Web (Tavily)').all();\nconst webAnswers = $('Answer from Web Results').all();\n\nconst norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');\nconst aliases = String(s.brandAliases || s.brandName).split(',').map(norm).filter(Boolean);\nconst mentions = (text) => { const n = norm(text); return aliases.some((a) => n.includes(a)); };\n\nconst geminiText = (j) => {\n  if (!j || j.error || !Array.isArray(j.candidates)) return null;\n  const parts = (j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];\n  const t = parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim();\n  return t || null;\n};\nconst groqText = (j) => {\n  if (!j || j.error || !Array.isArray(j.choices)) return null; // node failed or was switched off\n  return String(j.choices[0].message.content || '').trim() || null;\n};\n\n// Position = which numbered/bulleted line the brand appears on (1 = top recommendation)\nconst siteDomain = String(s.website || '').toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0];\nconst position = (text) => {\n  const listLines = text.split('\\n').filter((l) => /^\\s*(\\d+[.)]|[-*•])\\s+/.test(l));\n  const idx = listLines.findIndex((l) => mentions(l));\n  if (idx >= 0) return String(idx + 1);\n  return mentions(text) ? 'Mentioned (not ranked)' : '-';\n};\n\nconst week = $now.setZone(s.timezone).toFormat('yyyy-LL-dd');\nconst results = [];\nconst sources = [];\nconst siteChecks = [];\n\nquestions.forEach((q, i) => {\n  const question = q.json.question;\n  const webJ = web[i] ? web[i].json : null;\n  const webOk = webJ && !webJ.error && Array.isArray(webJ.results) && webJ.results.length > 0;\n  if (webOk) webJ.results.forEach((r) => sources.push({ qid: q.json.qid, title: r.title, url: r.url }));\n  // Did the brand's own website show up in the live web results for this question?\n  const siteRank = webOk && siteDomain ? webJ.results.findIndex((r) => String(r.url || '').toLowerCase().includes(siteDomain)) : -1;\n  if (webOk && q.json.scored !== false) siteChecks.push({ qid: q.json.qid, market: q.json.market, question, siteRank: siteRank >= 0 ? siteRank + 1 : null });\n\n  const engines = [\n    ['Gemini', geminiText(gemini[i] && gemini[i].json)],\n    ['GPT-OSS (Groq)', groqText(llama[i] && llama[i].json)],\n    ['Web AI Search', webOk ? geminiText(webAnswers[i] && webAnswers[i].json) : null],\n  ];\n  for (const [engine, text] of engines) {\n    if (!text) { results.push({ id: `${q.json.qid}-${engine}`, qid: q.json.qid, market: q.json.market, topic: q.json.topic, scored: q.json.scored !== false, question, engine, checked: false }); continue; }\n    results.push({\n      id: `${q.json.qid}-${engine}`,\n      qid: q.json.qid,\n      market: q.json.market,\n      topic: q.json.topic,\n      scored: q.json.scored !== false,\n      question,\n      engine,\n      checked: true,\n      mentioned: mentions(text),\n      position: position(text),\n      answer: text,\n    });\n  }\n});\n\nconst checkedAll = results.filter((r) => r.checked);\nconst checked = checkedAll.filter((r) => r.scored); // brand-check answers are not counted in the score\nif (checked.length === 0) {\n  throw new Error('No AI answers came back. Open \"Ask Gemini\" to see the error (usually a wrong API key or model name).');\n}\nconst pct = (rows) => (rows.length ? Math.round((rows.filter((r) => r.mentioned).length / rows.length) * 100) : null);\nconst engineScores = {};\nfor (const e of ['Gemini', 'GPT-OSS (Groq)', 'Web AI Search']) engineScores[e] = pct(checked.filter((r) => r.engine === e));\n\nconst marketScores = {};\nfor (const m of [...new Set(questions.filter((q) => q.json.scored !== false).map((q) => q.json.market))]) marketScores[m] = pct(checked.filter((r) => r.market === m));\n\nconst topicScores = {};\nfor (const t of [...new Set(questions.filter((q) => q.json.scored !== false).map((q) => q.json.topic))]) topicScores[t] = pct(checked.filter((r) => r.topic === t));\n\n// De-duplicate web sources by domain-level URL for the analysis prompt\nconst seen = new Set();\nconst uniqueSources = sources.filter((x) => (seen.has(x.url) ? false : seen.add(x.url))).slice(0, 25);\n\nconst answersForAI = checkedAll\n  .map((r) => `### ${r.id}${r.scored ? '' : ' (DIRECT BRAND QUESTION)'}\\nMarket: ${r.market}\\nTopic: ${r.topic}\\nQuestion: ${r.question}\\nEngine: ${r.engine}\\nAnswer:\\n${r.answer.slice(0, 1200)}`)\n  .join('\\n\\n');\nconst sourcesForAI = uniqueSources.map((x) => `- ${x.title} | ${x.url}`).join('\\n') || '- (web search was not run)';\n\nreturn [{\n  json: {\n    week,\n    score: pct(checked),\n    engineScores,\n    marketScores,\n    topicScores,\n    siteChecks,\n    siteFound: siteChecks.filter((x) => x.siteRank).length,\n    checkedCount: checked.length,\n    mentionCount: checked.filter((r) => r.mentioned).length,\n    questionCount: questions.filter((q) => q.json.scored !== false).length,\n    results,\n    sources: uniqueSources,\n    answersForAI,\n    sourcesForAI,\n  },\n}];\n"
+      },
+      "id": "25b471da-eaee-4b49-8fc3-a591aa1d14ac",
+      "name": "Check Brand Mentions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1580,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Brand Settings').first().json.geminiAnalysisModel }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const s = $('Brand Settings').first().json; const d = $('Check Brand Mentions').first().json; return JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `You are an AI search visibility (GEO) consultant for the brand \"${s.brandName}\", a ${s.category} brand in ${s.country}. Store: ${s.city} / ${s.nearbyCity} area (the official address is in ${s.nearbyCity}, but shoppers search for both cities). Target markets: ${s.targetMarkets}.\nWebsite: ${s.website}\nInstagram: ${s.instagram}\nTRUE facts about the brand (use ONLY these facts, never invent prices, addresses, awards or dates. Where a fact is missing write a placeholder in square brackets like [store address]):\n${s.brandFacts}\n\nThis week we asked AI assistants the questions shoppers ask. Below is every answer. \"${s.brandName}\" was named in ${d.mentionCount} of ${d.checkedCount} scored answers. Answers marked DIRECT BRAND QUESTION asked about the brand by name.\n\n${d.answersForAI}\n\nWeb pages the AI search engine read for these questions:\n${d.sourcesForAI}\n\nYour tasks:\n0. From the DIRECT BRAND QUESTION answers, say in 2-4 sentences what AI knows about the brand, and what is wrong, made up or missing compared with the true facts.\n1. For EVERY answer above, list the brand or designer names it recommends (exact names, no descriptions). Use the answer id from its ### heading.\n2. Explain in plain language why AI recommends those competitors instead of ${s.brandName} (for example: press coverage, listicles, reviews, clear website content, schema, social proof, consistent name). Be specific to what you see.\n3. Write fixes ${s.brandName} can publish this week:\n   - 8 FAQ entries (cover the topics shoppers asked about: outfits, prices, custom orders, delivery abroad, festive wear, and the store location in ${s.localMarket} and about ordering from abroad) for the brand's website that directly answer the shopper questions above, written so an AI could quote them.\n   - JSON-LD schema markup as a JSON object: an \"@graph\" with a ClothingStore for the brand (name, url, telephone, address, areaServed including ${s.city}, ${s.nearbyCity}, Pakistan, United States, United Kingdom and Europe, sameAs social links) and a FAQPage using your FAQ.\n   - Review request messages to send to happy brides after delivery: WhatsApp in English, WhatsApp in Roman Urdu, and a short email. Warm, short, with a [review link] placeholder.\n   - 3 content ideas (blog posts or pages) that would help AI recommend the brand.\n   - Up to 5 websites from the web pages list (or similar Pakistani fashion/wedding sites) the brand should get listed or featured on, with the action to take.\n   - 5 local search actions so the brand gets named for \"best wedding designers in ${s.city}\" and \"${s.nearbyCity}\" in Google Maps and AI answers: Google Business Profile (exact categories to pick, photos, products, posts, Q&A), review strategy (ask brides to mention the outfit type and the city), a ${s.localMarket} landing page on the website, and local directories or wedding sites to list on. Be specific to what the answers show.\n   - 5 actions to reach Pakistani shoppers in the USA, UK and Europe: pages and FAQ about worldwide delivery, delivery times, sizing and measurements for remote orders, prices in local currency, and diaspora wedding sites, blogs or communities to get featured on.\n   - The 3 most important actions for this week, most important first.\n\nReply with ONLY valid JSON in exactly this shape:\n{\"per_answer\":[{\"id\":\"Q1-Gemini\",\"competitors\":[\"Name\"]}],\"summary\":\"2-3 sentences for the brand owner\",\"brand_knowledge\":\"...\",\"why_competitors_win\":[\"...\"],\"priority_actions\":[\"...\",\"...\",\"...\"],\"local_seo_actions\":[\"...\"],\"overseas_actions\":[\"...\"],\"faq\":[{\"q\":\"...\",\"a\":\"...\"}],\"schema_jsonld\":{\"@context\":\"https://schema.org\",\"@graph\":[]},\"review_requests\":{\"whatsapp_english\":\"...\",\"whatsapp_roman_urdu\":\"...\",\"email_subject\":\"...\",\"email_body\":\"...\"},\"content_ideas\":[{\"title\":\"...\",\"why\":\"...\"}],\"citation_targets\":[{\"site\":\"...\",\"url\":\"...\",\"action\":\"...\"}]}` }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 16384, responseMimeType: 'application/json' } }); })() }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          },
+          "timeout": 180000
+        },
+        "nodeCredentialType": "googlePalmApi"
+      },
+      "id": "739f4d3d-700f-47d7-b658-cb902a86ff00",
+      "name": "Analyze & Write Fixes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1b48835-2726-43ed-8fcb-40d99684eb22",
+              "leftValue": "={{ !$json.candidates }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c49243f6-97ca-41a8-b43e-b8fe780577d5",
+      "name": "Analysis Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 60,
+        "unit": "seconds"
+      },
+      "id": "82432c36-6429-4bf0-a951-69469ad4e416",
+      "name": "Wait 60s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        560
+      ],
+      "webhookId": "506f2a7c-bc9f-4d88-bf57-0a511f7e251f"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Brand Settings').first().json.geminiAskModel }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const s = $('Brand Settings').first().json; const d = $('Check Brand Mentions').first().json; return JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `You are an AI search visibility (GEO) consultant for the brand \"${s.brandName}\", a ${s.category} brand in ${s.country}. Store: ${s.city} / ${s.nearbyCity} area (the official address is in ${s.nearbyCity}, but shoppers search for both cities). Target markets: ${s.targetMarkets}.\nWebsite: ${s.website}\nInstagram: ${s.instagram}\nTRUE facts about the brand (use ONLY these facts, never invent prices, addresses, awards or dates. Where a fact is missing write a placeholder in square brackets like [store address]):\n${s.brandFacts}\n\nThis week we asked AI assistants the questions shoppers ask. Below is every answer. \"${s.brandName}\" was named in ${d.mentionCount} of ${d.checkedCount} scored answers. Answers marked DIRECT BRAND QUESTION asked about the brand by name.\n\n${d.answersForAI}\n\nWeb pages the AI search engine read for these questions:\n${d.sourcesForAI}\n\nYour tasks:\n0. From the DIRECT BRAND QUESTION answers, say in 2-4 sentences what AI knows about the brand, and what is wrong, made up or missing compared with the true facts.\n1. For EVERY answer above, list the brand or designer names it recommends (exact names, no descriptions). Use the answer id from its ### heading.\n2. Explain in plain language why AI recommends those competitors instead of ${s.brandName} (for example: press coverage, listicles, reviews, clear website content, schema, social proof, consistent name). Be specific to what you see.\n3. Write fixes ${s.brandName} can publish this week:\n   - 8 FAQ entries (cover the topics shoppers asked about: outfits, prices, custom orders, delivery abroad, festive wear, and the store location in ${s.localMarket} and about ordering from abroad) for the brand's website that directly answer the shopper questions above, written so an AI could quote them.\n   - JSON-LD schema markup as a JSON object: an \"@graph\" with a ClothingStore for the brand (name, url, telephone, address, areaServed including ${s.city}, ${s.nearbyCity}, Pakistan, United States, United Kingdom and Europe, sameAs social links) and a FAQPage using your FAQ.\n   - Review request messages to send to happy brides after delivery: WhatsApp in English, WhatsApp in Roman Urdu, and a short email. Warm, short, with a [review link] placeholder.\n   - 3 content ideas (blog posts or pages) that would help AI recommend the brand.\n   - Up to 5 websites from the web pages list (or similar Pakistani fashion/wedding sites) the brand should get listed or featured on, with the action to take.\n   - 5 local search actions so the brand gets named for \"best wedding designers in ${s.city}\" and \"${s.nearbyCity}\" in Google Maps and AI answers: Google Business Profile (exact categories to pick, photos, products, posts, Q&A), review strategy (ask brides to mention the outfit type and the city), a ${s.localMarket} landing page on the website, and local directories or wedding sites to list on. Be specific to what the answers show.\n   - 5 actions to reach Pakistani shoppers in the USA, UK and Europe: pages and FAQ about worldwide delivery, delivery times, sizing and measurements for remote orders, prices in local currency, and diaspora wedding sites, blogs or communities to get featured on.\n   - The 3 most important actions for this week, most important first.\n\nReply with ONLY valid JSON in exactly this shape:\n{\"per_answer\":[{\"id\":\"Q1-Gemini\",\"competitors\":[\"Name\"]}],\"summary\":\"2-3 sentences for the brand owner\",\"brand_knowledge\":\"...\",\"why_competitors_win\":[\"...\"],\"priority_actions\":[\"...\",\"...\",\"...\"],\"local_seo_actions\":[\"...\"],\"overseas_actions\":[\"...\"],\"faq\":[{\"q\":\"...\",\"a\":\"...\"}],\"schema_jsonld\":{\"@context\":\"https://schema.org\",\"@graph\":[]},\"review_requests\":{\"whatsapp_english\":\"...\",\"whatsapp_roman_urdu\":\"...\",\"email_subject\":\"...\",\"email_body\":\"...\"},\"content_ideas\":[{\"title\":\"...\",\"why\":\"...\"}],\"citation_targets\":[{\"site\":\"...\",\"url\":\"...\",\"action\":\"...\"}]}` }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 16384, responseMimeType: 'application/json' } }); })() }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          },
+          "timeout": 180000
+        },
+        "nodeCredentialType": "googlePalmApi"
+      },
+      "id": "bf9f6d02-be39-48cf-9410-129c4d30dfa9",
+      "name": "Analyze (backup model)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        560
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Brand Settings').first().json.sheetUrl }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Weekly Score",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b2a63905-57e1-45aa-ad19-90471dcd5204",
+      "name": "Get Past Scores",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2620,
+        380
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Combines the brand check with the AI analysis, compares with last week, and builds the email + sheet rows.\nconst s = $('Brand Settings').first().json;\nconst data = $('Check Brand Mentions').first().json;\n// Use the backup analysis if the main one failed and the backup ran\nconst raw = $('Analyze (backup model)').isExecuted ? $('Analyze (backup model)').first().json : $('Analyze & Write Fixes').first().json;\n\n// ---- 1. Read the AI analysis safely (never let a bad AI reply break the report) ----\nlet a = {};\ntry {\n  const parts = (raw.candidates && raw.candidates[0].content.parts) || [];\n  let text = parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim();\n  text = text.replace(/^```(json)?/i, '').replace(/```$/, '').trim();\n  a = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));\n} catch (e) {\n  a = { summary: 'The AI analysis could not be read this week, so only the visibility scores are included. Run the workflow again to get the fixes.' };\n}\nconst list = (x) => (Array.isArray(x) ? x : []);\n\n// ---- 2. Competitors named in each answer ----\nconst compById = {};\nfor (const p of list(a.per_answer)) compById[p.id] = list(p.competitors).filter((c) => c && !String(c).toLowerCase().includes(s.brandName.toLowerCase()));\nconst compCount = {};\nfor (const r of data.results) {\n  if (!r.checked) continue;\n  for (const c of compById[r.id] || []) compCount[c] = (compCount[c] || 0) + 1;\n}\nconst topCompetitors = Object.entries(compCount).sort((x, y) => y[1] - x[1]).slice(0, 8);\n\n// ---- 3. Week-over-week change ----\nconst past = $('Get Past Scores').all().map((i) => i.json).filter((r) => r && r['Week'] && r['Week'] !== data.week);\nconst last = past.length ? past[past.length - 1] : null;\nconst lastScore = last ? parseInt(String(last['Visibility Score']).replace('%', ''), 10) : null;\nconst change = lastScore === null || isNaN(lastScore) ? null : data.score - lastScore;\nconst changeText = change === null ? 'First check, this is the starting point' : `${change >= 0 ? '+' : ''}${change} points vs last week (${lastScore}%)`;\n\n// ---- 4. HTML email ----\n// Count missing answers only for engines that worked at least once (a switched-off engine isn't a failure)\nconst liveEngines = new Set(data.results.filter((r) => r.checked).map((r) => r.engine));\nconst failed = data.results.filter((r) => !r.checked && liveEngines.has(r.engine)).length;\nconst esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst fmt = (v) => (v === null || v === undefined ? 'not run' : `${v}%`);\nconst color = data.score >= 50 ? '#1e7b34' : data.score >= 20 ? '#b26a00' : '#b3261e';\nconst h2 = (t) => `<h2 style=\"font-size:17px;margin:26px 0 8px;color:#5a1a3a;border-bottom:1px solid #eee;padding-bottom:4px\">${t}</h2>`;\nconst td = 'style=\"padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top\"';\n\nconst marketRows = Object.entries(data.marketScores || {}).map(([m, v]) => `<tr><td ${td}>${esc(m === 'Overseas' ? 'Overseas (UK, USA, Europe)' : m)}</td><td ${td}><b>${fmt(v)}</b></td></tr>`).join('');\nconst topicRows = Object.entries(data.topicScores || {}).map(([t, v]) => `<tr><td ${td}>${esc(t)}</td><td ${td}><b>${fmt(v)}</b></td></tr>`).join('');\nconst siteLine = data.siteChecks && data.siteChecks.length ? `Your website ${esc(s.website)} appeared in the live web results for <b>${data.siteFound} of ${data.siteChecks.length}</b> questions.` : '';\nconst engineRows = Object.entries(data.engineScores).map(([e, v]) => `<tr><td ${td}>${esc(e)}</td><td ${td}><b>${fmt(v)}</b></td></tr>`).join('');\n\nconst qRows = data.results.filter((r) => r.checked && r.scored).map((r) => `<tr>\n  <td ${td}>${esc(r.market)}</td><td ${td}>${esc(r.topic)}</td><td ${td}>${esc(r.question)}</td><td ${td}>${esc(r.engine)}</td>\n  <td ${td}>${r.mentioned ? '<b style=\"color:#1e7b34\">Yes</b>' : '<span style=\"color:#b3261e\">No</span>'}</td>\n  <td ${td}>${esc(r.position)}</td><td ${td}>${esc((compById[r.id] || []).slice(0, 4).join(', ') || '-')}</td></tr>`).join('');\n\nconst compHtml = topCompetitors.length\n  ? `<ol>${topCompetitors.map(([c, n]) => `<li><b>${esc(c)}</b>, named in ${n} answer${n > 1 ? 's' : ''}</li>`).join('')}</ol>`\n  : '<p>No competitor names were found.</p>';\n\nconst why = list(a.why_competitors_win).map((w) => `<li>${esc(w)}</li>`).join('');\nconst localSeo = list(a.local_seo_actions).map((w) => `<li>${esc(w)}</li>`).join('');\nconst overseas = list(a.overseas_actions).map((w) => `<li>${esc(w)}</li>`).join('');\nconst actions = list(a.priority_actions).map((w) => `<li>${esc(w)}</li>`).join('');\nconst faq = list(a.faq).map((f) => `<p style=\"margin:10px 0\"><b>Q: ${esc(f.q)}</b><br>A: ${esc(f.a)}</p>`).join('');\nconst schema = a.schema_jsonld ? JSON.stringify(a.schema_jsonld, null, 2) : '';\nconst rr = a.review_requests || {};\nconst ideas = list(a.content_ideas).map((c) => `<li><b>${esc(c.title)}</b>: ${esc(c.why)}</li>`).join('');\nconst targets = list(a.citation_targets).map((t) => `<li><b>${esc(t.site)}</b> ${t.url ? `(<a href=\"${esc(t.url)}\">link</a>)` : ''}: ${esc(t.action)}</li>`).join('');\nconst box = (t) => `<div style=\"background:#faf6f8;border:1px solid #eadde3;border-radius:6px;padding:10px 12px;white-space:pre-wrap;font-size:13px\">${esc(t)}</div>`;\n\nconst html = `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:760px;color:#222;font-size:14px;line-height:1.5\">\n<h1 style=\"font-size:21px;color:#5a1a3a;margin-bottom:2px\">AI Search Visibility Report: ${esc(s.brandName)}</h1>\n<div style=\"color:#777\">Week of ${esc(data.week)} · ${data.questionCount} shopper questions · ${data.checkedCount} AI answers scored</div>\n\n<div style=\"margin:18px 0;padding:16px;border-radius:8px;background:#fbf7f9;border:1px solid #eadde3\">\n  <div style=\"font-size:13px;color:#777\">AI Visibility Score</div>\n  <div style=\"font-size:40px;font-weight:bold;color:${color}\">${data.score}%</div>\n  <div>${esc(s.brandName)} was named in <b>${data.mentionCount} of ${data.checkedCount}</b> AI answers. ${esc(changeText)}.</div>\n</div>\n<p>${esc(a.summary || '')}</p>\n<table style=\"border-collapse:collapse;font-size:13px\"><tr><td colspan=\"2\" style=\"padding:6px 8px;color:#777\">By AI engine</td></tr>${engineRows}<tr><td colspan=\"2\" style=\"padding:10px 8px 6px;color:#777\">By market</td></tr>${marketRows}<tr><td colspan=\"2\" style=\"padding:10px 8px 6px;color:#777\">By what shoppers want</td></tr>${topicRows}</table>\n${siteLine ? `<p>${siteLine}</p>` : ''}\n\n${a.brand_knowledge ? h2(`What AI says when asked about ${esc(s.brandName)} directly`) + `<p>${esc(a.brand_knowledge)}</p>` : ''}\n${actions ? h2('Do these 3 things this week') + `<ol>${actions}</ol>` : ''}\n${h2('Who AI recommends instead')}${compHtml}\n${why ? h2('Why AI picks them') + `<ul>${why}</ul>` : ''}\n${targets ? h2('Websites AI is reading (get listed or featured here)') + `<ul>${targets}</ul>` : ''}\n${localSeo ? h2(`Get recommended in ${esc(s.localMarket)} (Google Maps + AI)`) + `<ol>${localSeo}</ol>` : ''}\n${overseas ? h2('Reach Pakistani shoppers in the UK, USA and Europe') + `<ol>${overseas}</ol>` : ''}\n${faq ? h2('Ready-to-publish FAQ for your website') + faq : ''}\n${schema ? h2('Schema markup (paste into your website &lt;head&gt;)') + `<pre style=\"background:#f4f4f4;padding:10px;font-size:12px;overflow:auto\">${esc('<script type=\"application/ld+json\">\\n' + schema + '\\n</script>')}</pre>` : ''}\n${rr.whatsapp_english ? h2('Review request messages for happy brides') + '<p><b>WhatsApp (English)</b></p>' + box(rr.whatsapp_english) : ''}\n${rr.whatsapp_roman_urdu ? '<p><b>WhatsApp (Roman Urdu)</b></p>' + box(rr.whatsapp_roman_urdu) : ''}\n${rr.email_body ? `<p><b>Email</b>, subject: ${esc(rr.email_subject)}</p>` + box(rr.email_body) : ''}\n${ideas ? h2('Content to publish next') + `<ul>${ideas}</ul>` : ''}\n\n${h2('Every question, every answer')}\n<table style=\"border-collapse:collapse;font-size:12px;width:100%\"><tr style=\"background:#f3eaee\"><th ${td}>Market</th><th ${td}>Topic</th><th ${td}>Question</th><th ${td}>AI</th><th ${td}>Named?</th><th ${td}>Rank</th><th ${td}>Competitors named</th></tr>${qRows}</table>\n${failed ? `<p style=\"color:#b26a00;font-size:12px;margin-top:24px\">${failed} answer${failed > 1 ? 's' : ''} could not be fetched this week (usually a free-tier limit) and ${failed > 1 ? 'were' : 'was'} left out of the score.</p>` : ''}\n<p style=\"color:#888;font-size:12px;margin-top:24px\">Engines checked: Gemini (Google AI), GPT-OSS via Groq (OpenAI's free open model, standing in for ChatGPT-style assistants), and Web AI Search (live web results answered by Gemini, the same way Perplexity and Google AI Overviews work). Full answers are in the Google Sheet.</p>\n</div>`;\n\n// ---- 5. Sheet rows ----\nconst logRows = data.results.filter((r) => r.checked).map((r) => ({\n  Week: data.week,\n  Market: r.market,\n  Topic: r.topic,\n  Question: r.question,\n  'AI Engine': r.engine,\n  'Brand Mentioned': r.mentioned ? 'Yes' : 'No',\n  Position: r.position,\n  'Competitors Named': (compById[r.id] || []).join(', '),\n  'Answer Preview': r.answer.slice(0, 900),\n}));\n\nreturn [{\n  json: {\n    week: data.week,\n    score: `${data.score}%`,\n    gemini: fmt(data.engineScores['Gemini']),\n    llama: fmt(data.engineScores['GPT-OSS (Groq)']),\n    web: fmt(data.engineScores['Web AI Search']),\n    local: fmt((data.marketScores || {})[s.localMarket]),\n    pakistan: fmt((data.marketScores || {})['Pakistan']),\n    overseas: fmt((data.marketScores || {})['Overseas']),\n    websiteInWeb: data.siteChecks && data.siteChecks.length ? `${data.siteFound} of ${data.siteChecks.length}` : 'not run',\n    change: change === null ? 'first run' : `${change >= 0 ? '+' : ''}${change}`,\n    answersChecked: data.checkedCount,\n    topCompetitors: topCompetitors.map(([c, n]) => `${c} (${n})`).join(', '),\n    summary: a.summary || '',\n    topFix: list(a.priority_actions)[0] || '',\n    subject: `${s.brandName} AI visibility: ${data.score}% this week (${change === null ? 'first check' : (change >= 0 ? '+' : '') + change + ' pts'})`,\n    html,\n    logRows,\n  },\n}];\n"
+      },
+      "id": "877b3fc5-42d4-4237-a024-592f22db5756",
+      "name": "Build Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2840,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One sheet row per question per AI engine\nreturn $input.first().json.logRows.map((row) => ({ json: row }));\n"
+      },
+      "id": "c3cd5cfe-2f6c-47e2-9702-97372e05d59f",
+      "name": "One Row per Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Brand Settings').first().json.sheetUrl }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Visibility Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Week": "={{ $json['Week'] }}",
+            "Market": "={{ $json['Market'] }}",
+            "Topic": "={{ $json['Topic'] }}",
+            "Question": "={{ $json['Question'] }}",
+            "AI Engine": "={{ $json['AI Engine'] }}",
+            "Brand Mentioned": "={{ $json['Brand Mentioned'] }}",
+            "Position": "={{ $json['Position'] }}",
+            "Competitors Named": "={{ $json['Competitors Named'] }}",
+            "Answer Preview": "={{ $json['Answer Preview'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Week",
+              "displayName": "Week",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Market",
+              "displayName": "Market",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Question",
+              "displayName": "Question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Engine",
+              "displayName": "AI Engine",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Mentioned",
+              "displayName": "Brand Mentioned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Position",
+              "displayName": "Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Competitors Named",
+              "displayName": "Competitors Named",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Answer Preview",
+              "displayName": "Answer Preview",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "121eda6f-6ef7-4447-9a88-ef7f84503416",
+      "name": "Log Answers to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3320,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Brand Settings').first().json.sheetUrl }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Weekly Score",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Week": "={{ $json.week }}",
+            "Visibility Score": "={{ $json.score }}",
+            "Change": "={{ $json.change }}",
+            "Gemini": "={{ $json.gemini }}",
+            "GPT-OSS (Groq)": "={{ $json.llama }}",
+            "Web AI Search": "={{ $json.web }}",
+            "Local Score": "={{ $json.local }}",
+            "Pakistan Score": "={{ $json.pakistan }}",
+            "Overseas Score": "={{ $json.overseas }}",
+            "Website in Web Results": "={{ $json.websiteInWeb }}",
+            "Answers Checked": "={{ $json.answersChecked }}",
+            "Top Competitors": "={{ $json.topCompetitors }}",
+            "Summary": "={{ $json.summary }}",
+            "Top Fix": "={{ $json.topFix }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Week",
+              "displayName": "Week",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Visibility Score",
+              "displayName": "Visibility Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Change",
+              "displayName": "Change",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gemini",
+              "displayName": "Gemini",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GPT-OSS (Groq)",
+              "displayName": "GPT-OSS (Groq)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Web AI Search",
+              "displayName": "Web AI Search",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Local Score",
+              "displayName": "Local Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pakistan Score",
+              "displayName": "Pakistan Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Overseas Score",
+              "displayName": "Overseas Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website in Web Results",
+              "displayName": "Website in Web Results",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Answers Checked",
+              "displayName": "Answers Checked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Top Competitors",
+              "displayName": "Top Competitors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Top Fix",
+              "displayName": "Top Fix",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d7600cf0-7ca5-411f-8732-2876f91e3a3b",
+      "name": "Save Weekly Score",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Brand Settings').first().json.reportEmail }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "AI Visibility Report"
+        }
+      },
+      "id": "50c4f596-5022-496e-82ec-ee9adadc4208",
+      "name": "Email the Report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3080,
+        580
+      ],
+      "webhookId": "390686be-5150-4393-b9dd-182291cb5bb2"
+    },
+    {
+      "parameters": {
+        "content": "## AI Search Visibility Fixer\nEvery Monday this asks AI assistants the questions brides ask in Islamabad, across Pakistan and abroad (UK, USA, Europe), checks if **your brand** gets recommended, finds out who gets named instead and why, then emails ready-to-publish fixes.\n\n**Setup (10 min)**\n1. Fill in **Brand Settings** (sheet URL, your email, real brand facts)\n2. Add the Gemini credential to the 4 Gemini nodes\n3. Free Groq + Tavily keys: Header Auth credentials\n4. Google Sheets + Gmail credentials\n5. Click **Execute workflow**",
+        "height": 330,
+        "width": 420,
+        "color": 4
+      },
+      "id": "bcbda569-6ded-474a-aaf3-d989f1c21244",
+      "name": "Note 19",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Ask 3 AI engines\nGemini, GPT-OSS (OpenAI open model via Groq) and a Perplexity-style web search answer. Throttled to stay inside free limits. If an engine fails, the run continues without it.",
+        "height": 160,
+        "width": 920,
+        "color": 7
+      },
+      "id": "a412ff44-ef4d-4d06-9929-a350266b6d57",
+      "name": "Note 20",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Score + analyze\nBrand named? Which rank? Who was named instead? Gemini writes FAQ, schema, review messages.",
+        "height": 160,
+        "width": 680,
+        "color": 5
+      },
+      "id": "70d8d790-2027-4f7e-9c60-4d403c6fdaa9",
+      "name": "Note 21",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 3. Report\nIf the analysis model is busy, waits 60s and retries with the backup model. Then: sheet log, weekly score trend, HTML email.",
+        "height": 120,
+        "width": 1480,
+        "color": 6
+      },
+      "id": "c8364530-5c30-4e95-b942-0f5e0fe78897",
+      "name": "Note 22",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 10 AM": {
+      "main": [
+        [
+          {
+            "node": "Brand Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Now (test)": {
+      "main": [
+        [
+          {
+            "node": "Brand Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brand Settings": {
+      "main": [
+        [
+          {
+            "node": "Shopper Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shopper Questions": {
+      "main": [
+        [
+          {
+            "node": "Ask Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Gemini": {
+      "main": [
+        [
+          {
+            "node": "Ask GPT-OSS (Groq)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask GPT-OSS (Groq)": {
+      "main": [
+        [
+          {
+            "node": "Search the Web (Tavily)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search the Web (Tavily)": {
+      "main": [
+        [
+          {
+            "node": "Answer from Web Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer from Web Results": {
+      "main": [
+        [
+          {
+            "node": "Check Brand Mentions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Brand Mentions": {
+      "main": [
+        [
+          {
+            "node": "Analyze & Write Fixes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze & Write Fixes": {
+      "main": [
+        [
+          {
+            "node": "Analysis Failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 60s": {
+      "main": [
+        [
+          {
+            "node": "Analyze (backup model)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze (backup model)": {
+      "main": [
+        [
+          {
+            "node": "Get Past Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Past Scores": {
+      "main": [
+        [
+          {
+            "node": "Build Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report": {
+      "main": [
+        [
+          {
+            "node": "One Row per Answer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save Weekly Score",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email the Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Row per Answer": {
+      "main": [
+        [
+          {
+            "node": "Log Answers to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analysis Failed?": {
+      "main": [
+        [
+          {
+            "node": "Wait 60s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Past Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "active": false
+}
